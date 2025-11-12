@@ -11,15 +11,21 @@ intents = discord.Intents.default()
 intents.message_content = True
 intents.members = True
 
+bot = commands.Bot(command_prefix="!", intents=intents)
 
-bot = commands.Bot(command_prefix="!",  intents=intents)
+INITIAL_EXTENSIONS = [
+    'cogs.geral',
+    'cogs.tickets'
+]
 
 @bot.event
 async def on_ready():
     print(f'Bot conectado com sucesso como: {bot.user}')
-
-@bot.command(name='hello')
-async def hello(ctx):
-    await ctx.send('😊Olá! Bem vindo(a) a comunidade iHQnft😁. \n✌️Eu sou o bot oficial da comunidade🤖. \n♾️Sempre estarei aqui para te tirar as principais dúvidas❤️‍🩹. \n😎Preparado(a) para irmos rumo a Blockchain?⛓️')
+    
+    for extension in INITIAL_EXTENSIONS:
+        try:
+            await bot.load_extension(extension)
+        except Exception as e:
+            print(f'Falha ao carregar Cog {extension}. Erro: {e}')
 
 bot.run(TOKEN)
