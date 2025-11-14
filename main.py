@@ -15,7 +15,8 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 
 INITIAL_EXTENSIONS = [
     'cogs.geral',
-    'cogs.tickets'
+    'cogs.tickets',
+    'cogs.registro',
 ]
 
 @bot.event

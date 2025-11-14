@@ -23,17 +23,5 @@ class Geral(commands.Cog):
         embed.set_footer(text='Criado pela iHQnft')
         await ctx.send(embed=embed)
 
-    @commands.Cog.listener()
-    async def on_member_join(self, member):
-        guild = member.guild
-        if guild.system_channel:
-            bemvindo = discord.Embed(
-                title='Bem-vindo ao servidor',
-                description=f'Olá {member.mention}, bem vindo ao **{guild.name}**!',
-                color=discord.Color.green()
-            )
-            bemvindo.set_thumbnail(url=member.avatar.url if member.avatar else self.bot.user.avatar.url)
-            await guild.system_channel.send(embed=bemvindo)
-
 async def setup(bot):
     await bot.add_cog(Geral(bot))

@@ -1,11 +1,7 @@
-# cogs/tickets.py
-
 import discord
 from discord.ext import commands
 from discord.ui import View
 
-# Constantes movidas para o Cog
-# ⚠️ ATENÇÃO: Use o ID real!
 ID_CATEGORIA_SUPORTE = 1436362507425157220
 ID_CANAL_TICKET = 1436362746827505766 
 
