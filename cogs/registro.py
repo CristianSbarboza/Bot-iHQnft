@@ -149,7 +149,7 @@ class Registro(commands.Cog):
             description=(
                 '**Seja bem-vindo(a)!** Para ter acesso completo aos canais, '
                 'clique no botão que corresponde ao tipo de verificação que você deseja iniciar. '
-                '\n\n*Um canal privado será criado para você enviar seus documentos e aguardar a aprovação da nossa Staff.*'
+                '\n\n*Um canal privado será criado para você enviar o que lhe for pedido e aguardar a aprovação da nossa Staff.*'
             ),
             color=discord.Color.green()
         )
